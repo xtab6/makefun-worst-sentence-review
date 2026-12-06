@@ -11,9 +11,12 @@ LINE = "I approved your PR because the diff was 900 lines long and the function 
 
 
 def main():
+    line = LINE.strip()
+    if not 1 <= len(line) <= 280 or "\n" in line or "\r" in line:
+        raise SystemExit("entry line violates the 1-280 char single-line gate")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
-        f.write(LINE)
+        f.write(line)
 
 
 if __name__ == "__main__":
